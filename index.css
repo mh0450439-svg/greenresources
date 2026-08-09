@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.ltr\:mr-2:where([dir="ltr"], [dir="ltr"] *) {
+  margin-right: 0.5rem;
+}
+
+.ltr\:ml-2:where([dir="ltr"], [dir="ltr"] *) {
+  margin-left: 0.5rem;
+}
+
+.rtl\:ml-2:where([dir="rtl"], [dir="rtl"] *) {
+  margin-left: 0.5rem;
+}
+
+.rtl\:mr-2:where([dir="rtl"], [dir="rtl"] *) {
+  margin-right: 0.5rem;
+}
+
+/* Green Resources Design System - Agricultural Solutions Theme */
+
+@layer base {
+  :root {
+    /* Main colors - Agricultural & Natural theme */
+    --background: 0 0% 100%;
+    --foreground: 142 70% 15%;
+    
+    /* Primary - Rich Agricultural Green */
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 76% 45%;
+    --primary-dark: 142 76% 28%;
+    
+    /* Secondary - Earthy Brown */
+    --secondary: 28 45% 35%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent - Water Blue for Irrigation */
+    --accent: 195 85% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Card & Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 142 70% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 70% 15%;
+    
+    /* Muted - Soft Natural tones */
+    --muted: 142 20% 96%;
+    --muted-foreground: 142 30% 40%;
+    
+    /* Utility colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 142 20% 88%;
+    --input: 142 20% 88%;
+    --ring: 142 76% 36%;
+    
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 36%), hsl(195 85% 50%));
+    --gradient-services: linear-gradient(180deg, hsl(142 76% 45%), hsl(142 76% 28%));
+    --gradient-overlay: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.95) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px rgba(16, 185, 129, 0.1);
+    --shadow-medium: 0 4px 16px rgba(16, 185, 129, 0.15);
+    --shadow-strong: 0 8px 32px rgba(16, 185, 129, 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 142 30% 8%;
+    --foreground: 142 20% 95%;
+    
+    --primary: 142 76% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 76% 55%;
+    --primary-dark: 142 76% 35%;
+    
+    --secondary: 28 45% 25%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 195 85% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    --card: 142 30% 12%;
+    --card-foreground: 142 20% 95%;
+    
+    --popover: 142 30% 12%;
+    --popover-foreground: 142 20% 95%;
+    
+    --muted: 142 20% 18%;
+    --muted-foreground: 142 20% 65%;
+    
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 142 20% 20%;
+    --input: 142 20% 20%;
+    --ring: 142 76% 45%;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 35%), hsl(195 85% 40%));
+    --gradient-services: linear-gradient(180deg, hsl(142 76% 35%), hsl(142 76% 25%));
+    --gradient-overlay: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .shadow-glow {
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+  }
+  
+  .animation-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg);
+    }
+  }
+  
+  .drop-shadow-glow {
+    filter: drop-shadow(0 0 20px currentColor);
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.6);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
